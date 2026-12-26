@@ -3,8 +3,8 @@
 平瀬維的个人站点：**Hugo + Stack 主题 + GitHub Pages**。
 纯静态，不需要服务器、数据库或后台。
 
-- 站点地址：<https://qiansanyi.github.io/Hiraito/>
-- GitHub 仓库：`qiansanyi/Hiraito`（目前还是空仓库，尚未开启 Pages）
+- 站点地址：<https://qiansanyi.github.io/Hiraito/>（已上线）
+- GitHub 仓库：`qiansanyi/Hiraito`（`main` 分支通过 GitHub Actions 自动构建）
 
 ## 现在的样子
 
