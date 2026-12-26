@@ -1,0 +1,174 @@
+# Hiraito · 个人主页
+
+平瀬維的个人站点：**Hugo + Stack 主题 + GitHub Pages**。
+纯静态，不需要服务器、数据库或后台。
+
+- 站点地址：<https://qiansanyi.github.io/Hiraito/>
+- GitHub 仓库：`qiansanyi/Hiraito`（目前还是空仓库，尚未开启 Pages）
+
+## 现在的样子
+
+- 首页：欢迎语 + 卡片文章列表 + 搜索 / 最近更新 / 归档 / 分类 / 标签
+- 作品索引 `/works/`：按**类型 / 状态 / 平台**筛选，按最后更新或标题排序
+- 作品页：作品信息表、状态与版本徽章、内容说明、统一下载区、版本记录
+- 页面：关于、搜索、归档、RSS
+- 支持亮 / 暗色模式，手机自适应
+- 作者：平瀬維；身份：视觉小说爱好者
+- 侧栏社交：GitHub、邮箱；关于页另有 RSS
+
+> 《野猫》v0.4 100% 补全路线 v6 的中英 PDF 已经放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬維。
+
+## 目录
+
+```text
+个人主页/
+├── hugo.toml              # 站点配置（站名、头像、菜单、社交链接、日期格式）
+├── content/
+│   ├── post/              # 文章 / 作品页，一个目录一篇
+│   │   ├── changelog/
+│   │   ├── wildcats/
+│   │   └── being-a-dik/
+│   └── page/              # 关于、搜索、归档、作品索引
+├── layouts/
+│   ├── home.html          # 首页（欢迎语）
+│   ├── page/works.html    # 作品索引页（筛选/排序）
+│   └── _shortcodes/downloads.html # 统一下载区
+├── assets/scss/custom.scss# 自定义样式
+├── assets/img/avatar.png  # 头像（由原图中心裁剪为 600×600）
+├── static/favicon.png     # 站点图标
+├── themes/hugo-theme-stack # 主题（已内置，不需要联网拉取）
+├── .github/workflows/     # 推送到 GitHub 后自动构建发布
+└── public/                # 构建产物（本地预览用，已 gitignore）
+```
+
+## 本地预览
+
+需要 Hugo extended 和 Dart Sass。本机已经放在：
+
+```bash
+export PATH="/root/workspace/.tools/hugo:/root/workspace/.tools/dart-sass/dart-sass:$PATH"
+```
+
+**注意**：`/sdcard` 是 FUSE 文件系统，Hugo 在项目目录里加锁会报
+`failed to acquire a build lock: function not implemented`。
+所以本地构建要先把项目复制到本地盘（例如 `/root/workspace/.tmp/site_build`），再执行：
+
+```bash
+hugo server -D --baseURL http://localhost:1313/
+```
+
+构建静态文件：
+
+```bash
+hugo --gc --minify
+```
+
+站点部署在项目子路径 `/Hiraito/`，站内链接会自动带上这个前缀。预览本地构建产物时，可以把 `public/` 挂到 `/Hiraito/` 路径下，或临时用上面的 `--baseURL`。
+
+## 改内容
+
+### 改站名 / 头像 / 简介 / 社交链接
+
+都在 `hugo.toml`：
+
+```toml
+baseURL = "https://qiansanyi.github.io/Hiraito/"
+title = "Hiraito"
+copyright = "平瀬維"
+
+[params.sidebar]
+    subtitle = "视觉小说爱好者"
+    avatar = "img/avatar.png"       # 头像（放在 assets/img/）
+
+[[menu.social]]
+    identifier = "github"
+    name = "GitHub"
+    url = "https://github.com/qiansanyi"
+    [menu.social.params]
+        icon = "brand-github"
+        newTab = true
+```
+
+首页欢迎语要改的话，在 `layouts/home.html` 里改那几个 `<span>`。
+
+### 新增一篇作品 / 文章
+
+在 `content/post/` 下新建目录，比如 `content/post/my-guide/`，里面放：
+
+```text
+content/post/my-guide/
+├── index.md
+└── cover.png     # 可选，文章封面；建议 1600×630，主体内容放中间
+```
+
+`index.md` 的头部：
+
+```yaml
+---
+title: "作品名"
+description: "一句话简介"
+date: 2026-12-27T12:00:00+08:00
+lastmod: 2026-12-27T12:00:00+08:00
+slug: "my-guide"
+image: "cover.png"
+categories: ["攻略"]
+tags: ["标签1", "标签2"]
+
+# 下面这些让它进入「作品索引」
+work: true
+worktype: "攻略"        # 攻略 / 汉化 / 研究
+status: "进行中"         # 连载中 / 进行中 / 已完结 / 停更
+version: "v1.0"
+platforms: ["Windows"]  # Windows / Android / 通用
+
+# 下载数据，见下一节
+downloads: []
+---
+
+正文……
+```
+
+> 如果只是公告或随笔，不写 `work: true`，就不会出现在作品索引里。
+
+### 下载数据
+
+作品页正文里的「下载」一节用 `{{< downloads >}}` 即可，数据写在 front matter 的 `downloads`：
+
+```yaml
+downloads:
+  - name: "《作品名》v1.0 全流程攻略"
+    file: "Guide_v1.0.pdf"
+    version: "v1.0"
+    date: "2026-12-27"
+    size: "7.0 MB"
+    sha256: "一长串 SHA-256"
+    url: "主下载地址"        # 可以是站内路径或网盘链接
+    note: "可选的一句说明"
+    mirrors:
+      - name: "备用线路 A"
+        url: "备用地址"
+      - name: "备用线路 B"
+        url: ""
+```
+
+- `size` 和 `sha256` 可以用文件算出来，不需要手抄。
+- 没有 `url` 时按钮显示「链接待补」；`downloads` 为空时整段显示「下载尚未开放」。
+- 页面会自动显示版本、更新日期、文件、大小、SHA-256 和复制按钮；备用镜像默认折叠。
+- 站内文件可放到 `static/downloads/`，`url` 写 `/downloads/文件名`（Hugo 会带上 `/Hiraito/` 前缀）。
+
+## 部署到 GitHub Pages
+
+1. 仓库已确认：`qiansanyi/Hiraito`；`hugo.toml` 里的 `baseURL` 已设为
+   `https://qiansanyi.github.io/Hiraito/`。
+2. 在仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+3. 把项目文件推送到仓库的 `main` 分支（`themes/` 要一起提交，`public/` 会被 `.gitignore` 忽略）。
+4. 推送后 GitHub Actions 会自动构建并发布，见 `.github/workflows/hugo.yml`。
+
+不需要自己跑构建。GitHub Actions 上用的是干净的 Linux 环境，不会有 `/sdcard` 的锁问题。
+
+## 注意
+
+- GitHub Pages 不允许成人内容与盗版分发；放在公开仓库前请自行评估风险。
+- 本站内容是个人制作，**不是官方内容**；不打包游戏本体、原画、音频与版权字体。
+- Stack 主题采用 GPL-3.0，已保留主题署名。
+- 待补内容：Being a DIK 的下载文件/链接；评论当前关闭。

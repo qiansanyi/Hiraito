@@ -1,0 +1,15 @@
+{{- $page := . -}}
+{{- if $page.Params.work -}}
+<div class="work-badges">
+    {{- with $page.Params.status }}
+        <span class="work-badge {{ partial "work/status-class.html" . }}">{{ . }}</span>
+    {{- end }}
+    {{- with $page.Params.version }}
+        <span class="work-badge version">版本 {{ . }}</span>
+    {{- end }}
+    {{- with $page.Params.platforms }}
+        <span class="work-badge platform">平台 {{ delimit . " / " }}</span>
+    {{- end }}
+    <span class="work-badge updated">最后更新 {{ $page.Lastmod.Format "2006年01月02日" }}</span>
+</div>
+{{- end -}}

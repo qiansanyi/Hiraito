@@ -1,0 +1,10 @@
+{{- $status := . -}}
+{{- $class := "status-default" -}}
+{{- if in (slice "连载中" "进行中" "更新中") $status -}}
+    {{- $class = "status-progress" -}}
+{{- else if in (slice "已完结" "已完成" "已发布") $status -}}
+    {{- $class = "status-done" -}}
+{{- else if in (slice "停更" "暂停" "搁置") $status -}}
+    {{- $class = "status-paused" -}}
+{{- end -}}
+{{- return $class -}}

@@ -1,0 +1,103 @@
+# ============================================================
+#  Hiraito · Hugo 配置
+#  站名 / 副标题 / 头像都在这个文件里改
+# ============================================================
+
+baseURL = "https://qiansanyi.github.io/Hiraito/"
+locale = "zh-cn"
+title = "Hiraito"
+copyright = "平瀬維"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+
+# 主题已放在 themes/ 目录里，不需要 Hugo Modules
+theme = "hugo-theme-stack"
+
+enableRobotsTXT = true
+enableEmoji = true
+
+[[menu.social]]
+  identifier = "github"
+  name = "GitHub"
+  url = "https://github.com/qiansanyi"
+  weight = 1
+  [menu.social.params]
+    icon = "brand-github"
+    newTab = true
+
+[[menu.social]]
+  identifier = "email"
+  name = "邮箱"
+  url = "mailto:hwd3546483262@gmail.com"
+  weight = 2
+  [menu.social.params]
+    icon = "mail"
+
+[pagination]
+  pagerSize = 10
+
+[permalinks]
+  post = "/p/:slug/"
+  page = "/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = true
+
+[params]
+  mainSections = ["post"]
+  rssFullContent = true
+  favicon = "img/favicon.png"
+
+  [params.footer]
+    since = 2026
+    customText = ""
+
+  [params.dateFormat]
+    published = "2006年01月02日"
+    lastUpdated = "2006年01月02日"
+
+  [params.sidebar]
+    subtitle = "视觉小说爱好者"
+    avatar = "img/avatar.png"
+
+  [params.article]
+    headingAnchor = false
+    math = false
+    toc = true
+    readingTime = true
+
+    [params.article.list]
+      showTags = false
+
+    [params.article.license]
+      enabled = false
+
+  [params.widgets]
+    homepage = [
+      { type = "search" },
+      { type = "recent", params = { limit = 5 } },
+      { type = "archives", params = { limit = 5 } },
+      { type = "categories", params = { limit = 10 } },
+      { type = "tag-cloud", params = { limit = 10 } },
+    ]
+    page = [{ type = "toc" }]
+
+  [params.opengraph.twitter]
+    card = "summary_large_image"
+
+  [params.colorScheme]
+    toggle = true
+    default = "auto"
+
+  # 没有配置评论服务前先关闭，避免页面里出现空白评论区
+  [params.comments]
+    enabled = false
+    provider = "giscus"
+
+  [params.cookies]
+    enabled = false

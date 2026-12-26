@@ -1,0 +1,26 @@
+{{ define "main" }}
+    <div class="welcome" aria-label="欢迎">
+        <p class="welcome-line">
+            <span class="wave" aria-hidden="true">👋</span>
+            <span class="jump" style="--d:0s">Welcome</span>
+            <span class="jump" style="--d:.08s">To</span>
+            <span class="jump welcome-accent" style="--d:.16s">H</span><span class="jump welcome-accent" style="--d:.24s">i</span><span class="jump welcome-accent" style="--d:.32s">r</span><span class="jump welcome-accent" style="--d:.40s">a</span><span class="jump welcome-accent" style="--d:.48s">i</span><span class="jump welcome-accent" style="--d:.56s">t</span><span class="jump welcome-accent" style="--d:.64s">o</span>
+        </p>
+        <p class="welcome-sub">攻略 · 汉化 · 研究</p>
+    </div>
+
+    {{- $paginator := partial "helper/paginator.html" . -}}
+
+    <section class="article-list">
+        {{ range $index, $element := $paginator.Pages }}
+            {{ partial "article-list/default" . }}
+        {{ end }}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

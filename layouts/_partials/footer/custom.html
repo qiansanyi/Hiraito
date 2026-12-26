@@ -1,0 +1,88 @@
+<script>
+(function () {
+    /* 作品索引：筛选与排序 */
+    var root = document.getElementById("works-page");
+    if (root) {
+        var cards = Array.prototype.slice.call(root.querySelectorAll(".work-card"));
+        var list = document.getElementById("works-list");
+        var typeSel = document.getElementById("works-type");
+        var statusSel = document.getElementById("works-status");
+        var platformSel = document.getElementById("works-platform");
+        var sortSel = document.getElementById("works-sort");
+        var resetBtn = document.getElementById("works-reset");
+        var countEl = document.getElementById("works-count");
+        var emptyEl = document.getElementById("works-empty");
+
+        var apply = function () {
+            var type = typeSel ? typeSel.value : "";
+            var status = statusSel ? statusSel.value : "";
+            var platform = platformSel ? platformSel.value : "";
+            var sortBy = sortSel ? sortSel.value : "updated";
+            var shown = 0;
+
+            cards.forEach(function (card) {
+                var platforms = (card.dataset.platforms || "").split("|");
+                var ok = (!type || card.dataset.type === type) &&
+                    (!status || card.dataset.status === status) &&
+                    (!platform || platforms.indexOf(platform) !== -1);
+                card.hidden = !ok;
+                if (ok) shown += 1;
+            });
+
+            var sorted = cards.slice().sort(function (a, b) {
+                if (sortBy === "title") {
+                    return (a.dataset.title || "").localeCompare(b.dataset.title || "", "zh-Hans-CN");
+                }
+                return Number(b.dataset.updated || 0) - Number(a.dataset.updated || 0);
+            });
+            sorted.forEach(function (card) { list.appendChild(card); });
+
+            if (countEl) countEl.textContent = "显示 " + shown + " / " + cards.length + " 件";
+            if (emptyEl) emptyEl.hidden = shown !== 0;
+        };
+
+        [typeSel, statusSel, platformSel, sortSel].forEach(function (el) {
+            if (el) el.addEventListener("change", apply);
+        });
+        if (resetBtn) {
+            resetBtn.addEventListener("click", function () {
+                if (typeSel) typeSel.value = "";
+                if (statusSel) statusSel.value = "";
+                if (platformSel) platformSel.value = "";
+                if (sortSel) sortSel.value = "updated";
+                apply();
+            });
+        }
+        apply();
+    }
+
+    /* 复制校验值 */
+    function fallbackCopy(text, done) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(area);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy") || "";
+            var old = btn.textContent;
+            var done = function () {
+                btn.textContent = "已复制";
+                setTimeout(function () { btn.textContent = old; }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+            } else {
+                fallbackCopy(text, done);
+            }
+        });
+    });
+})();
+</script>

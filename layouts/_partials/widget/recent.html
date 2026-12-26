@@ -1,0 +1,25 @@
+{{- $context := .Context -}}
+{{- $limit := default 5 .Params.limit -}}
+{{- $works := where $context.Site.RegularPages "Params.work" true -}}
+{{- $works = sort $works "Lastmod" "desc" -}}
+<section class="widget recent">
+    <div class="widget-icon">{{ partial "helper/icon" "clock" }}</div>
+    <h2 class="widget-title section-title">最近更新</h2>
+    {{- if $works }}
+    <div class="widget-recent--list">
+        {{- range first $limit $works }}
+            <a class="recent-item" href="{{ .RelPermalink }}">
+                <span class="recent-title">{{ .Title }}</span>
+                <span class="recent-meta">
+                    {{- with .Params.status }}
+                        <span class="work-badge {{ partial "work/status-class.html" . }}">{{ . }}</span>
+                    {{- end }}
+                    <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006年01月02日" }}</time>
+                </span>
+            </a>
+        {{- end }}
+    </div>
+    {{- else }}
+    <p class="widget-empty">还没有作品。</p>
+    {{- end }}
+</section>

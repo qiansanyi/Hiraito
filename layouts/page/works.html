@@ -1,0 +1,97 @@
+{{ define "body-class" }}template-works{{ end }}
+
+{{ define "main" }}
+    {{- $works := where site.RegularPages "Params.work" true -}}
+    {{- $works = sort $works "Lastmod" "desc" -}}
+
+    {{- $types := slice -}}
+    {{- $statuses := slice -}}
+    {{- $platforms := slice -}}
+    {{- range $works -}}
+        {{- with .Params.worktype }}{{ $types = $types | append . }}{{ end -}}
+        {{- with .Params.status }}{{ $statuses = $statuses | append . }}{{ end -}}
+        {{- range .Params.platforms }}{{ $platforms = $platforms | append . }}{{ end -}}
+    {{- end -}}
+
+    <div class="works-page" id="works-page">
+        <header class="works-hero">
+            <h1>{{ .Title }}</h1>
+            {{- with .Content }}
+                <div class="works-intro">{{ . }}</div>
+            {{- end }}
+        </header>
+
+        <div class="works-controls" role="search" aria-label="筛选作品">
+            <label class="works-field">
+                <span>类型</span>
+                <select id="works-type">
+                    <option value="">全部</option>
+                    {{- range (sort (uniq $types)) }}
+                        <option value="{{ . }}">{{ . }}</option>
+                    {{- end }}
+                </select>
+            </label>
+            <label class="works-field">
+                <span>状态</span>
+                <select id="works-status">
+                    <option value="">全部</option>
+                    {{- range (sort (uniq $statuses)) }}
+                        <option value="{{ . }}">{{ . }}</option>
+                    {{- end }}
+                </select>
+            </label>
+            <label class="works-field">
+                <span>平台</span>
+                <select id="works-platform">
+                    <option value="">全部</option>
+                    {{- range (sort (uniq $platforms)) }}
+                        <option value="{{ . }}">{{ . }}</option>
+                    {{- end }}
+                </select>
+            </label>
+            <label class="works-field">
+                <span>排序</span>
+                <select id="works-sort">
+                    <option value="updated">最后更新</option>
+                    <option value="title">标题</option>
+                </select>
+            </label>
+            <button type="button" class="works-reset" id="works-reset">重置</button>
+            <span class="works-count" id="works-count" aria-live="polite"></span>
+        </div>
+
+        <div class="works-list" id="works-list">
+            {{- range $works }}
+                {{- $p := . -}}
+                {{- $image := partial "helper/image" (dict "Image" $p.Params.image "Resources" $p.Resources "Context" $p) -}}
+                {{- $platforms := $p.Params.platforms | default (slice) -}}
+                <article class="work-card"
+                    data-type="{{ $p.Params.worktype | default "" }}"
+                    data-status="{{ $p.Params.status | default "" }}"
+                    data-platforms="{{ delimit $platforms "|" }}"
+                    data-updated="{{ $p.Lastmod.Unix }}"
+                    data-title="{{ $p.Title }}">
+                    {{- if $image }}
+                        <a class="work-card-cover" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ $image.Permalink }}" alt="" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}">
+                        </a>
+                    {{- end }}
+                    <div class="work-card-body">
+                        {{- with $p.Params.worktype }}
+                            <p class="work-card-kicker">{{ . }}</p>
+                        {{- end }}
+                        <h2 class="work-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+                        {{- with $p.Description }}
+                            <p class="work-card-desc">{{ . }}</p>
+                        {{- end }}
+                        {{ partial "work/meta.html" $p }}
+                    </div>
+                </article>
+            {{- end }}
+        </div>
+
+        <p class="works-empty" id="works-empty" hidden>没有符合条件的作品，换个筛选条件试试。</p>
+
+        {{ partialCached "footer/footer" . }}
+    </div>
+{{ end }}
