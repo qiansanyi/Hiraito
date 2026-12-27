@@ -10,13 +10,13 @@
 
 - 首页：欢迎语 + 卡片文章列表 + 搜索 / 最近更新 / 归档 / 分类 / 标签
 - 作品索引 `/works/`：按**类型 / 状态 / 平台**筛选，按最后更新或标题排序
-- 作品页：Overview、Details 信息卡、Developer、Notes、Download 标签式下载区、版本记录
+- 作品页：Overview、Details 信息卡、Developer、Notes、Download 标签式下载区
 - 页面：关于、搜索、归档、RSS
 - 支持亮 / 暗色模式，手机自适应
 - 作者：平瀬維；首页签名：Time waits for no one.
 - 侧栏社交：GitHub、邮箱；关于页另有 RSS
 
-> 《野猫》v0.4 全收集 v6 的中英 PDF 已经放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬維。
+> 《野猫》v0.4 的选项 / 推荐路线 / 全收集三册、中英共六本 PDF 已放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬 維。
 
 ## 外观与版式
 
@@ -27,12 +27,13 @@
 - 电脑首页保留左侧栏与右侧栏；手机首页资料区居中，菜单为汉堡浮层；文章页在手机和电脑上都隐藏左侧栏，并显示返回按钮。
 - 文章和卡片日期区显示「发布时间 + 最后更新时间（含时分）」；作品徽章只保留状态、版本与平台。
 - 作品页正文参考一落归谦的《野猫》页：Overview / Spoiler、Details、Developer、Notes 与 Download；未加入 Preview / Help。
+- 顶部灵动岛播放器默认显示，可在菜单里开关；样式与展开控制参考一落归谦。
 
 ## 目录
 
 ```text
 个人主页/
-├── hugo.toml              # 站点配置（站名、头像、菜单、社交链接、日期格式）
+├── hugo.toml              # 站点配置（站名、头像、社交链接、日期、音乐播放器）
 ├── content/
 │   ├── post/              # 文章 / 作品页，一个目录一篇
 │   │   ├── changelog/
@@ -45,6 +46,9 @@
 │   ├── page/works.html    # 作品索引页（筛选/排序）
 │   ├── _partials/
 │   │   ├── footer/footer.html      # 统计页脚
+│   │   ├── footer/custom.html      # 站内交互脚本（下载、灵动岛）
+│   │   ├── music-island.html       # 灵动岛播放器
+│   │   ├── sidebar/left.html       # 左侧菜单（含「主页」「灵动岛」）
 │   │   └── widget/taxonomy.html    # 分类 / 标签计数
 │   └── _shortcodes/downloads.html # 统一下载区
 ├── assets/scss/
@@ -52,6 +56,7 @@
 │   └── hiraito-theme.scss # 一落归谦版式移植
 ├── i18n/zh.toml           # 中文文案覆盖（深色模式等）
 ├── static/fonts/          # DM Sans / Lexend / JetBrains Mono / 文源圆体
+├── static/music/          # 灵动岛音乐与封面
 ├── assets/img/avatar.png  # 头像（由原图中心裁剪为 600×600）
 ├── static/favicon.png     # 站点图标
 ├── themes/hugo-theme-stack # 主题（已内置，不需要联网拉取）
@@ -154,25 +159,44 @@ downloads: []
 
 ```yaml
 downloads:
-  - name: "《作品名》v1.0 全流程攻略"
-    file: "Guide_v1.0.pdf"
-    version: "v1.0"
-    date: "2026-12-27"
+  - name: "《作品名》v1.0 全收集 · 中文 PDF"
+    tab: "中文"
+    tabIcon: "book"
+    lang: "zh"
+    file: "全收集.pdf"
     size: "7.0 MB"
-    sha256: "一长串 SHA-256"
-    url: "主下载地址"        # 可以是站内路径或网盘链接
-    note: "可选的一句说明"
-    mirrors:
-      - name: "备用线路 A"
-        url: "备用地址"
-      - name: "备用线路 B"
-        url: ""
+    url: "/downloads/全收集.pdf"
+    modules:
+      - title: "选项"
+        file: "选项.pdf"
+        size: "3.0 MB"
+        url: "/downloads/选项.pdf"
+      - title: "推荐路线"
+        file: "推荐路线.pdf"
+        size: "4.0 MB"
+        url: "/downloads/推荐路线.pdf"
 ```
 
-- `size` 和 `sha256` 可以用文件算出来，不需要手抄。
-- 没有 `url` 时按钮显示「链接待补」；`downloads` 为空时整段显示「下载尚未开放」。
-- 页面会自动显示版本、更新日期、文件、大小、SHA-256 和复制按钮；备用镜像默认折叠。
+- 一组标签对应一个语言版本；`lang: "zh"` 用中文标签（文件 / 大小 / 下载），`lang: "en"` 用英文标签（File / Size / Download），英文面板内不出现中文。
+- 每组一个主下载，下面可加 `modules`；模块按钮只显示图标，`aria-label` 会带上模块标题。
+- 页面不再显示版本、更新日期、SHA-256 和备注；没有 `url` 时按钮显示「链接待补」或「Download」，`downloads` 为空时整段显示「下载尚未开放」。
 - 站内文件可放到 `static/downloads/`，`url` 写 `/downloads/文件名`（Hugo 会带上 `/Hiraito/` 前缀）。
+
+### 灵动岛播放器
+
+`hugo.toml` 里的 `[params.music]` 控制曲目：
+
+```toml
+[params.music]
+  title = "Sexy and Chill"
+  artist = "HIgherground Music"
+  cover = "/music/sexy-and-chill.jpg"
+  src = "/music/sexy-and-chill.mp3"
+```
+
+- 音频和封面放在 `static/music/`；本地路径会自动加上 `/Hiraito/` 前缀。
+- 菜单里的「灵动岛」开关和播放进度记忆存在浏览器本地；默认显示。
+- 菜单「主页」来自 `content/_index.md` 的 `menu.main`，放在作品索引上方；「灵动岛」位于侧栏模板 `layouts/_partials/sidebar/left.html`。
 
 ## 部署到 GitHub Pages
 
@@ -187,6 +211,6 @@ downloads:
 ## 注意
 
 - GitHub Pages 不允许成人内容与盗版分发；放在公开仓库前请自行评估风险。
-- 本站内容是个人制作，**不是官方内容**；不打包游戏本体、原画、音频与版权字体。
+- 本站内容是个人制作，**不是官方内容**；不打包游戏本体、原画与版权字体。灵动岛背景音乐目前使用用户提供的占位文件，正式公开前请确认使用权。
 - Stack 主题采用 GPL-3.0，已保留主题署名。
 - 待补内容：Being a DIK 的下载文件/链接；评论当前关闭。

@@ -1,3 +1,4 @@
+{{ partial "music-island.html" . }}
 <script>
 (function () {
     /* 作品索引：筛选与排序 */
@@ -112,6 +113,265 @@
             }
         });
     });
+
+    /* 灵动岛：显示开关、音乐播放器与阅读进度 */
+    (function () {
+        var island = document.getElementById("hiraito-island");
+        if (!island) return;
+        var toggle = document.getElementById("dynamic-island-toggle");
+        var trigger = document.getElementById("hiraito-island-trigger");
+        var panel = document.getElementById("hiraito-island-panel");
+        var audio = document.getElementById("hiraito-player-audio");
+        var playBtn = document.getElementById("hiraito-player-play");
+        var seek = document.getElementById("hiraito-player-seek");
+        var currentEl = document.getElementById("hiraito-player-current");
+        var durationEl = document.getElementById("hiraito-player-duration");
+        var statusEl = document.getElementById("hiraito-island-status");
+        var modeBtn = document.getElementById("hiraito-player-mode-toggle");
+        var playlistBtn = document.getElementById("hiraito-player-playlist-toggle");
+        var settingsBtn = document.getElementById("hiraito-player-settings-toggle");
+        var drawer = document.getElementById("hiraito-player-drawer");
+        var settingsPanel = document.getElementById("hiraito-player-settings");
+        var volumeInput = document.getElementById("hiraito-player-volume");
+        var rememberInput = document.getElementById("hiraito-player-remember");
+        var prevBtn = document.getElementById("hiraito-player-prev");
+        var nextBtn = document.getElementById("hiraito-player-next");
+        var listItem = document.querySelector("[data-hiraito-track]");
+        var progress = document.querySelector(".hiraito-island-progress");
+        var progressBar = document.getElementById("hiraito-island-progress-bar");
+        var visibleKey = "hiraito-island-visible";
+        var artistText = statusEl ? statusEl.textContent : "";
+
+        var setVisible = function (visible, persist) {
+            island.classList.toggle("is-visible", visible);
+            if (toggle) {
+                toggle.classList.toggle("is-active", visible);
+                toggle.setAttribute("aria-pressed", visible ? "true" : "false");
+            }
+            if (!visible) {
+                if (audio) audio.pause();
+                if (trigger && trigger.getAttribute("aria-expanded") === "true") {
+                    trigger.click();
+                }
+            }
+            if (persist) {
+                try { localStorage.setItem(visibleKey, visible ? "on" : "off"); } catch (e) {}
+            }
+        };
+
+        var saved = "on";
+        try { saved = localStorage.getItem(visibleKey) || "on"; } catch (e) {}
+        setVisible(saved !== "off", false);
+
+        if (toggle) {
+            var toggleIsland = function () {
+                setVisible(!island.classList.contains("is-visible"), true);
+            };
+            toggle.addEventListener("click", toggleIsland);
+            toggle.addEventListener("keydown", function (event) {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                toggleIsland();
+            });
+        }
+
+        var setExpanded = function (expanded) {
+            if (!trigger || !panel) return;
+            trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
+            trigger.setAttribute("aria-label", expanded ? "收起音乐播放器" : "展开音乐播放器");
+            panel.hidden = !expanded;
+            panel.setAttribute("aria-hidden", expanded ? "false" : "true");
+            island.classList.toggle("is-expanded", expanded);
+            if (!expanded) {
+                if (drawer) drawer.hidden = true;
+                if (playlistBtn) playlistBtn.setAttribute("aria-expanded", "false");
+                if (settingsPanel) settingsPanel.hidden = true;
+                if (settingsBtn) settingsBtn.setAttribute("aria-expanded", "false");
+            }
+        };
+
+        if (trigger && panel) {
+            trigger.addEventListener("click", function () {
+                setExpanded(trigger.getAttribute("aria-expanded") !== "true");
+            });
+        }
+
+        if (playlistBtn && drawer) {
+            playlistBtn.addEventListener("click", function () {
+                var open = drawer.hidden;
+                drawer.hidden = !open;
+                playlistBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                if (open && settingsPanel) {
+                    settingsPanel.hidden = true;
+                    if (settingsBtn) settingsBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        if (settingsBtn && settingsPanel) {
+            settingsBtn.addEventListener("click", function () {
+                var open = settingsPanel.hidden;
+                settingsPanel.hidden = !open;
+                settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                if (open && drawer) {
+                    drawer.hidden = true;
+                    if (playlistBtn) playlistBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        if (modeBtn) {
+            var singleMode = false;
+            modeBtn.addEventListener("click", function () {
+                singleMode = !singleMode;
+                island.classList.toggle("is-single-mode", singleMode);
+                var modeLabel = "播放模式：" + (singleMode ? "单曲循环" : "列表循环");
+                modeBtn.setAttribute("aria-label", modeLabel);
+                modeBtn.setAttribute("title", modeLabel);
+            });
+        }
+
+        if (audio) {
+            var syncPlaying = function () {
+                var playing = !audio.paused && !audio.ended;
+                island.classList.toggle("is-playing", playing);
+                if (playBtn) playBtn.setAttribute("aria-label", playing ? "暂停" : "播放");
+            };
+            var formatTime = function (seconds) {
+                if (!isFinite(seconds) || seconds < 0) return "0:00";
+                var total = Math.floor(seconds);
+                var mins = Math.floor(total / 60);
+                var secs = String(total % 60).padStart(2, "0");
+                return mins + ":" + secs;
+            };
+            var syncTimeline = function () {
+                if (!isFinite(audio.duration) || audio.duration <= 0) {
+                    if (currentEl) currentEl.textContent = formatTime(audio.currentTime);
+                    if (durationEl) durationEl.textContent = "0:00";
+                    return;
+                }
+                if (seek) seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+                if (currentEl) currentEl.textContent = formatTime(audio.currentTime);
+                if (durationEl) durationEl.textContent = formatTime(audio.duration);
+            };
+            var positionKey = "hiraito-player-position:" + (audio.getAttribute("src") || "track");
+            var lastSavedPosition = -1;
+            var restored = false;
+            var rememberProgress = function () {
+                return !rememberInput || rememberInput.checked;
+            };
+            var savePosition = function (force) {
+                if (!rememberProgress() || !isFinite(audio.currentTime) || audio.currentTime <= 0) return;
+                if (!force && Math.abs(audio.currentTime - lastSavedPosition) < 1) return;
+                lastSavedPosition = audio.currentTime;
+                try { localStorage.setItem(positionKey, String(audio.currentTime)); } catch (e) {}
+            };
+            var restorePosition = function () {
+                if (restored || !isFinite(audio.duration) || audio.duration <= 0) return;
+                restored = true;
+                if (!rememberProgress()) return;
+                var savedPosition = 0;
+                try { savedPosition = Number(localStorage.getItem(positionKey) || 0); } catch (e) {}
+                if (!isFinite(savedPosition) || savedPosition <= 1 || savedPosition >= audio.duration - 1) return;
+                audio.currentTime = savedPosition;
+                if (statusEl) statusEl.textContent = "已恢复进度";
+            };
+
+            audio.loop = true;
+            if (volumeInput) {
+                audio.volume = Number(volumeInput.value);
+                volumeInput.addEventListener("input", function () {
+                    audio.volume = Number(volumeInput.value);
+                });
+            }
+            if (rememberInput) {
+                rememberInput.addEventListener("change", function () {
+                    if (rememberInput.checked) {
+                        savePosition(true);
+                    } else {
+                        lastSavedPosition = -1;
+                        try { localStorage.removeItem(positionKey); } catch (e) {}
+                    }
+                });
+            }
+
+            if (playBtn) {
+                playBtn.addEventListener("click", function () {
+                    if (audio.paused) {
+                        var attempt = audio.play();
+                        if (attempt && attempt.catch) attempt.catch(function () {});
+                    } else {
+                        audio.pause();
+                    }
+                });
+            }
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function () {
+                    audio.currentTime = 0;
+                    lastSavedPosition = -1;
+                    try { localStorage.removeItem(positionKey); } catch (e) {}
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function () {
+                    audio.currentTime = 0;
+                    lastSavedPosition = -1;
+                    try { localStorage.removeItem(positionKey); } catch (e) {}
+                });
+            }
+            if (listItem) {
+                listItem.addEventListener("click", function () {
+                    audio.currentTime = 0;
+                    var attempt = audio.play();
+                    if (attempt && attempt.catch) attempt.catch(function () {});
+                });
+            }
+
+            audio.addEventListener("loadedmetadata", function () {
+                syncTimeline();
+                restorePosition();
+            });
+            audio.addEventListener("durationchange", syncTimeline);
+            audio.addEventListener("timeupdate", function () {
+                syncTimeline();
+                savePosition(false);
+            });
+            audio.addEventListener("play", function () {
+                if (statusEl) statusEl.textContent = artistText;
+                syncPlaying();
+            });
+            audio.addEventListener("pause", function () {
+                syncPlaying();
+                savePosition(true);
+            });
+            audio.addEventListener("ended", syncPlaying);
+            window.addEventListener("pagehide", function () {
+                savePosition(true);
+            });
+            if (seek) {
+                seek.addEventListener("input", function () {
+                    if (!isFinite(audio.duration) || audio.duration <= 0) return;
+                    audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+                });
+            }
+            if (audio.readyState >= 1) {
+                syncTimeline();
+                restorePosition();
+            }
+        }
+
+        var updateReadingProgress = function () {
+            if (!progress || !progressBar) return;
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            var percent = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+            progressBar.style.width = percent + "%";
+            progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+        };
+        updateReadingProgress();
+        window.addEventListener("scroll", updateReadingProgress, { passive: true });
+        window.addEventListener("resize", updateReadingProgress);
+    })();
 })();
 </script>
 <script>

@@ -375,9 +375,11 @@
     }
 }
 
-:root[data-scheme="dark"] .menu-social {
-    border-color: rgba(255, 255, 255, 0.08);
-    background: rgba(66, 66, 66, 0.82);
+@media (min-width: 1024px) {
+    :root[data-scheme="dark"] .menu-social {
+        border-color: rgba(255, 255, 255, 0.1);
+        background: rgba(38, 38, 42, 0.76);
+    }
 }
 
 /* 汉堡按钮 */
@@ -411,6 +413,10 @@
         height: 1.7px;
     }
 
+    #toggle-menu .hamburger-inner {
+        margin-top: -0.85px;
+    }
+
     #toggle-menu .hamburger-inner::before {
         top: -4.8px;
     }
@@ -418,6 +424,20 @@
     #toggle-menu .hamburger-inner::after {
         bottom: -4.8px;
     }
+
+    #toggle-menu.is-active .hamburger-inner::before {
+        top: 0;
+    }
+
+    #toggle-menu.is-active .hamburger-inner::after {
+        bottom: 0;
+    }
+}
+
+:root[data-scheme="dark"] #toggle-menu.is-active .hamburger-inner,
+:root[data-scheme="dark"] #toggle-menu.is-active .hamburger-inner::before,
+:root[data-scheme="dark"] #toggle-menu.is-active .hamburger-inner::after {
+    background-color: var(--body-text-color);
 }
 
 /* 菜单 */
@@ -462,7 +482,8 @@
 
 #main-menu > li > a,
 #main-menu .menu-bottom-section ol a,
-#main-menu #dark-mode-toggle {
+#main-menu #dark-mode-toggle,
+#main-menu #dynamic-island-toggle {
     display: grid;
     grid-template-columns: 20px minmax(0, auto);
     align-items: center;
@@ -485,7 +506,8 @@
 }
 
 #main-menu > li > a:hover,
-#main-menu .menu-bottom-section #dark-mode-toggle:hover {
+#main-menu .menu-bottom-section #dark-mode-toggle:hover,
+#main-menu .menu-bottom-section #dynamic-island-toggle:hover {
     background: rgba(118, 118, 128, 0.07);
     color: var(--accent-color);
 }
@@ -507,9 +529,23 @@
     gap: 3px;
 }
 
-#main-menu #dark-mode-toggle {
+#main-menu #dark-mode-toggle,
+#main-menu #dynamic-island-toggle {
     cursor: pointer;
     margin: 0;
+}
+
+#main-menu #dynamic-island-toggle.is-active {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+#dynamic-island-toggle .dynamic-island-toggle-knob {
+    transition: cx 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#dynamic-island-toggle:not(.is-active) .dynamic-island-toggle-knob {
+    cx: 8px;
 }
 
 :root[data-scheme="dark"] #main-menu {
@@ -538,7 +574,8 @@
 
     #main-menu > li > a,
     #main-menu .menu-bottom-section ol a,
-    #main-menu #dark-mode-toggle {
+    #main-menu #dark-mode-toggle,
+    #main-menu #dynamic-island-toggle {
         grid-template-columns: 18px minmax(0, auto);
         gap: 10px;
         min-height: 36px;
@@ -1644,6 +1681,69 @@ footer.site-footer .powerby a:hover {
     line-height: 1.8;
 }
 
+.post-page .download-modules {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-separator-color);
+}
+
+.post-page .download-module {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px 9px 12px;
+    border: 1px solid var(--card-separator-color);
+    border-radius: 12px;
+    background: rgba(118, 118, 128, 0.035);
+}
+
+.post-page .download-module-title {
+    color: var(--card-text-color-main);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.post-page .download-icon-btn {
+    display: inline-flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(0, 122, 255, 0.14);
+    border-radius: 11px;
+    background: rgba(0, 122, 255, 0.08);
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.post-page .download-icon-btn::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    background: url("../icons/brands/download.svg") center / contain no-repeat;
+}
+
+.post-page .download-icon-btn:hover {
+    background: rgba(0, 122, 255, 0.13);
+    transform: translateY(-1px);
+}
+
+.post-page .download-icon-btn.is-disabled {
+    border-color: var(--card-separator-color);
+    background: rgba(118, 118, 128, 0.07);
+    opacity: 0.6;
+}
+
+.post-page .download-icon-btn:focus-visible {
+    outline: 3px solid rgba(0, 122, 255, 0.24);
+    outline-offset: 2px;
+}
+
 .post-page .article-content .download-empty {
     margin: 12px 0 10px;
     padding: 13px 14px;
@@ -1672,6 +1772,478 @@ footer.site-footer .powerby a:hover {
 :root[data-scheme="dark"] .post-page .download-note,
 :root[data-scheme="dark"] .post-page .download-meta strong {
     color: var(--card-text-color-tertiary);
+}
+
+/* ---------- 灵动岛 / 顶部音乐播放器 ---------- */
+
+.hiraito-island {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 9999;
+    width: 220px;
+    max-width: calc(100vw - 24px);
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 2px 8px 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.66);
+    border-radius: 26px;
+    background: rgba(248, 248, 250, 0.72);
+    box-shadow: 0 12px 34px rgba(31, 35, 48, 0.16), inset 0 1px rgba(255, 255, 255, 0.54);
+    color: var(--card-text-color-main);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-76px) scale(0.96);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(24px) saturate(165%);
+    transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), width 0.34s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease, background-color 0.2s ease;
+    will-change: transform, width, border-radius;
+}
+
+.hiraito-island.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.hiraito-island.is-expanded {
+    width: 360px;
+    padding-bottom: 8px;
+    border-radius: 32px;
+}
+
+.hiraito-island-trigger {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    padding: 2px 3px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hiraito-island-trigger:focus-visible,
+.hiraito-player-play:focus-visible,
+.hiraito-player-icon-button:focus-visible,
+.hiraito-player-control:focus-visible,
+.hiraito-player-list-item:focus-visible,
+.hiraito-island-panel input:focus-visible {
+    outline: 3px solid rgba(0, 122, 255, 0.28);
+    outline-offset: 1px;
+}
+
+.hiraito-island-leading {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(118, 118, 128, 0.1);
+}
+
+.hiraito-island-music-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.hiraito-island-equalizer {
+    position: absolute;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+}
+
+.hiraito-island-equalizer i {
+    display: block;
+    width: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    animation: hiraito-island-bar 0.9s ease-in-out infinite;
+}
+
+.hiraito-island-equalizer i:nth-child(1) {
+    height: 6px;
+}
+
+.hiraito-island-equalizer i:nth-child(2) {
+    height: 11px;
+    animation-delay: -0.25s;
+}
+
+.hiraito-island-equalizer i:nth-child(3) {
+    height: 8px;
+    animation-delay: -0.5s;
+}
+
+.hiraito-island.is-playing .hiraito-island-music-icon {
+    display: none;
+}
+
+.hiraito-island.is-playing .hiraito-island-equalizer {
+    display: flex;
+}
+
+@keyframes hiraito-island-bar {
+    0%, 100% { transform: scaleY(0.55); }
+    50% { transform: scaleY(1); }
+}
+
+.hiraito-island-summary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.hiraito-island-title,
+.hiraito-island-status {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hiraito-island-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.hiraito-island-status {
+    color: var(--card-text-color-secondary);
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+
+.hiraito-island-expand {
+    color: var(--card-text-color-tertiary);
+    transition: transform 0.2s ease;
+}
+
+.hiraito-island.is-expanded .hiraito-island-expand {
+    transform: rotate(180deg);
+}
+
+.hiraito-island-progress {
+    height: 2px;
+    margin: 2px 3px 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(118, 118, 128, 0.18);
+}
+
+.hiraito-island-progress-bar {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-color);
+    transition: width 0.12s linear;
+}
+
+.hiraito-island-panel {
+    margin-top: 8px;
+    padding: 10px 3px 4px;
+    border-top: 1px solid rgba(118, 118, 128, 0.16);
+}
+
+.hiraito-player-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hiraito-player-cover {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: rgba(118, 118, 128, 0.1);
+}
+
+.hiraito-player-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hiraito-player-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hiraito-player-copy strong,
+.hiraito-player-copy span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hiraito-player-copy strong {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.hiraito-player-copy span {
+    color: var(--card-text-color-secondary);
+    font-size: 1.15rem;
+}
+
+.hiraito-player-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.hiraito-player-icon-button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--card-text-color-secondary);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hiraito-player-icon-button:hover {
+    background: rgba(118, 118, 128, 0.1);
+    color: var(--card-text-color-main);
+}
+
+.hiraito-player-mode-single {
+    display: none;
+}
+
+.hiraito-island.is-single-mode .hiraito-player-mode-loop {
+    display: none;
+}
+
+.hiraito-island.is-single-mode .hiraito-player-mode-single {
+    display: block;
+}
+
+.hiraito-player-play {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: var(--accent-color-text);
+    cursor: pointer;
+}
+
+.hiraito-player-pause-icon {
+    display: none;
+}
+
+.hiraito-island.is-playing .hiraito-player-play .hiraito-play-icon {
+    display: none;
+}
+
+.hiraito-island.is-playing .hiraito-player-play .hiraito-pause-icon {
+    display: block;
+}
+
+.hiraito-player-progress {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.hiraito-player-seek {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+.hiraito-player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 4px;
+}
+
+.hiraito-player-control {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--card-text-color-main);
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.hiraito-player-control:hover {
+    background: rgba(118, 118, 128, 0.1);
+}
+
+.hiraito-player-drawer,
+.hiraito-player-settings {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(118, 118, 128, 0.16);
+}
+
+.hiraito-player-drawer-title {
+    margin: 0 0 6px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.15rem;
+}
+
+.hiraito-player-list-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hiraito-player-list-item.is-current {
+    background: rgba(118, 118, 128, 0.1);
+}
+
+.hiraito-player-list-cover {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.hiraito-player-list-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hiraito-player-list-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.hiraito-player-list-copy strong,
+.hiraito-player-list-copy span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hiraito-player-list-copy strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.hiraito-player-list-copy span {
+    color: var(--card-text-color-secondary);
+    font-size: 1.1rem;
+}
+
+.hiraito-player-settings {
+    padding-top: 8px;
+}
+
+.hiraito-player-setting {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin: 0 4px 7px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.2rem;
+}
+
+.hiraito-player-setting input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+.hiraito-player-setting-check {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.hiraito-player-setting-check input {
+    accent-color: var(--accent-color);
+}
+
+:root[data-scheme="dark"] .hiraito-island {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(38, 38, 42, 0.72);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+:root[data-scheme="dark"] .hiraito-player-play {
+    background: var(--accent-color);
+    color: var(--accent-color-text);
+}
+
+@media print {
+    .hiraito-island {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .hiraito-island {
+        width: 186px;
+    }
+
+    .hiraito-island.is-expanded {
+        width: calc(100% - 24px);
+        border-radius: 28px;
+    }
+
+    .hiraito-island-trigger {
+        min-height: 42px;
+    }
 }
 
 /* ---------- 圆角标题竖条 ---------- */

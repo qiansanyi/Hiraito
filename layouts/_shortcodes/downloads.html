@@ -5,7 +5,7 @@
 {{- $hasTabs := gt (len $downloads) 1 -}}
 <div class="download-hub" data-download-hub>
     {{- if $hasTabs }}
-    <div class="download-tabs" role="tablist" aria-label="下载文件" style="--download-tab-count: {{ len $downloads }};">
+    <div class="download-tabs" role="tablist" aria-label="Downloads" style="--download-tab-count: {{ len $downloads }};">
         {{- range $i, $d := $downloads }}
         <button type="button" class="download-tab{{ if eq $i 0 }} is-active{{ end }}"
             id="download-tab-{{ $uid }}-{{ $i }}"
@@ -25,33 +25,28 @@
             role="tabpanel"
             {{- if $hasTabs }} aria-labelledby="download-tab-{{ $uid }}-{{ $i }}"{{- end }}
             {{- if ne $i 0 }} hidden{{- end }}>
+            {{- $lang := $d.lang | default "zh" -}}
+            {{- $isEn := eq $lang "en" -}}
+            {{- $fileLabel := cond $isEn "File" "文件" -}}
+            {{- $sizeLabel := cond $isEn "Size" "大小" -}}
+            {{- $downloadLabel := cond $isEn "Download" "下载" -}}
             <div class="download-panel-inner">
                 <div class="download-head">
                     <h3 class="download-title">{{ $d.name | default "下载文件" }}</h3>
-                    <div class="download-flags">
-                        {{- with $d.version }}<span class="work-badge version">版本 {{ . }}</span>{{- end }}
-                        {{- with $d.date }}<span class="work-badge updated">更新 {{ . }}</span>{{- end }}
-                    </div>
                 </div>
                 <div class="download-meta">
-                    {{- with $d.file }}<span>文件 <strong>{{ . }}</strong></span>{{- end }}
-                    {{- with $d.size }}<span>大小 <strong>{{ . }}</strong></span>{{- end }}
-                    {{- with $d.sha256 }}
-                        <span class="download-sha">SHA-256 <code>{{ . }}</code>
-                            <button type="button" class="copy-btn" data-copy="{{ . }}">复制</button>
-                        </span>
-                    {{- end }}
+                    {{- with $d.file }}<span>{{ $fileLabel }} <strong>{{ . }}</strong></span>{{- end }}
+                    {{- with $d.size }}<span>{{ $sizeLabel }} <strong>{{ . }}</strong></span>{{- end }}
                 </div>
-                {{- with $d.note }}<p class="download-note">{{ . }}</p>{{- end }}
                 <div class="download-actions">
                     {{- if $d.url }}
                         {{- $href := $d.url -}}
                         {{- $external := hasPrefix $href "http" -}}
                         {{- if not $external }}{{ $href = (replaceRE "^/+" "" $href) | relURL }}{{ end -}}
                         <a class="download-btn" href="{{ $href }}"
-                            {{- if $external }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>主下载</a>
+                            {{- if $external }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>{{ $downloadLabel }}</a>
                     {{- else }}
-                        <span class="download-btn is-disabled">主下载 · 链接待补</span>
+                        <span class="download-btn is-disabled">{{ $downloadLabel }} · {{ cond $isEn "link pending" "链接待补" }}</span>
                     {{- end }}
                     {{- with $d.mirrors }}
                     <details class="download-mirrors">
@@ -73,6 +68,25 @@
                     </details>
                     {{- end }}
                 </div>
+                {{- with $d.modules }}
+                <div class="download-modules">
+                    {{- range $m := . }}
+                    <div class="download-module">
+                        <span class="download-module-title">{{ $m.title }}</span>
+                        {{- if $m.url }}
+                            {{- $mhref := $m.url -}}
+                            {{- $mexternal := hasPrefix $mhref "http" -}}
+                            {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
+                            <a class="download-icon-btn" href="{{ $mhref }}"
+                                {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $m.file }} download="{{ $m.file }}"{{- else }} download{{- end }}
+                                aria-label="{{ printf "%s %s" $downloadLabel $m.title }}" title="{{ $downloadLabel }}"></a>
+                        {{- else }}
+                            <span class="download-icon-btn is-disabled" aria-label="{{ $downloadLabel }}"></span>
+                        {{- end }}
+                    </div>
+                    {{- end }}
+                </div>
+                {{- end }}
             </div>
         </section>
         {{- end }}
@@ -81,6 +95,6 @@
 {{- else -}}
 <div class="download-empty">
     <strong>下载尚未开放</strong>
-    <p>文件整理完成后会在这里提供主下载与备用镜像，并标注版本、大小与 SHA-256。{{ with $pageVersion }}当前版本：{{ . }}{{ end }}</p>
+    <p>文件整理完成后会在这里提供下载。{{ with $pageVersion }}当前版本：{{ . }}{{ end }}</p>
 </div>
 {{- end -}}

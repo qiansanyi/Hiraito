@@ -66,6 +66,12 @@ enableEmoji = true
     subtitle = "Time waits for no one."
     avatar = "img/avatar.png"
 
+  [params.music]
+    title = "Sexy and Chill"
+    artist = "HIgherground Music"
+    cover = "/music/sexy-and-chill.jpg"
+    src = "/music/sexy-and-chill.mp3"
+
   [params.article]
     headingAnchor = false
     math = false
