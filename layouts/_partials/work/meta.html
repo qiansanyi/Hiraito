@@ -10,6 +10,5 @@
     {{- with $page.Params.platforms }}
         <span class="work-badge platform">平台 {{ delimit . " / " }}</span>
     {{- end }}
-    <span class="work-badge updated">最后更新 {{ $page.Lastmod.Format "2006年01月02日" }}</span>
 </div>
 {{- end -}}

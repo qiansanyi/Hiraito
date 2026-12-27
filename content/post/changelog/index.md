@@ -2,7 +2,7 @@
 title: "更新日志"
 description: "Hiraito 的上线、更新与下载记录。"
 date: 2026-12-26T23:30:00+08:00
-lastmod: 2026-12-27T12:15:00+08:00
+lastmod: 2026-12-27T14:05:00+08:00
 slug: "changelog"
 image: "cover.png"
 categories: ["公告"]
@@ -24,9 +24,13 @@ tags: ["更新日志", "站点上线", "下载"]
 
 ## 2026-12-27 · 版式整理
 
-- 首页、文章页与页脚参考落谦的版式重做；字体改为 DM Sans / Lexend / JetBrains Mono，图标使用 Tabler Icons。
+- 首页、文章页与页脚参考一落归谦的版式重做；字体改为 DM Sans / Lexend / JetBrains Mono，图标使用 Tabler Icons。
 - 手机与电脑分别调整：手机首页资料区居中、菜单为汉堡浮层；文章页隐藏左侧栏、使用返回按钮；电脑保留左侧栏与右侧目录。
 - 《野猫》文章标题改为「Wild Cats」，站内封面与分类改为「野猫：全流程攻略」与「选项/推荐路线/全收集」。
+- 作品页结构补齐：正文上方加入游戏名、封面图、Overview 与 Spoiler；作品信息改为 Details；新增 Developer 作者平台链接、Notes「博文更新日志」、标签式 Download 下载区（中文版 / English）。
+- 文章和作品卡片日期区改为「发布时间 + 最后更新时间（含时分）」；移除阅读时长和徽章中的「最后更新」。
+- 首页签名改为「Time waits for no one.」；右上角菜单按钮、页脚署名按一落归谦样式调整。
+- 文章标题左侧竖条改为圆角；更新日志封面文字块向右居中。
 
 ## 接下来
 

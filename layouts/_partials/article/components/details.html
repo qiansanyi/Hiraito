@@ -27,30 +27,14 @@
 
     {{ partial "work/meta.html" $Page }}
 
-    {{ $showReadingTime := $Page.Params.readingTime | default ($Page.Site.Params.article.readingTime) }}
-    {{ $showDate := not $Page.Date.IsZero }}
-    {{ $showTime := or $showDate $showReadingTime }}
+    {{ $showTime := not $Page.Date.IsZero }}
     {{ $showTranslations := $Page.IsTranslated }}
     {{ $showTags := and $Page.Site.Params.Article.List.ShowTags ($Page.GetTerms "tags") $IsList }}
     
     {{ if or $showTime $showTranslations $showTags }}
     <footer class="article-meta">
         {{ if $showTime }}
-            <div class="inline-meta">
-                {{ if $showDate }}
-                    {{ partial "helper/icon" "date" }}
-                    <time class="article-time--published" datetime='{{ $Page.Date.Format "2006-01-02T15:04:05Z07:00" }}'>
-                        {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
-                    </time>
-                {{ end }}
-
-                {{ if $showReadingTime }}
-                    {{ partial "helper/icon" "clock" }}
-                    <time class="article-time--reading">
-                        {{ T "article.readingTime" $Page.ReadingTime }}
-                    </time>
-                {{ end }}
-            </div>
+            {{ partial "article/components/meta-dates" $Page }}
         {{ end }}
 
         {{ if $showTranslations }}

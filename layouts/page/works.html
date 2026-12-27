@@ -85,6 +85,9 @@
                             <p class="work-card-desc">{{ . }}</p>
                         {{- end }}
                         {{ partial "work/meta.html" $p }}
+                        <div class="article-meta work-card-meta">
+                            {{ partial "article/components/meta-dates" $p }}
+                        </div>
                     </div>
                 </article>
             {{- end }}

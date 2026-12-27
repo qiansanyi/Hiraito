@@ -1,5 +1,5 @@
 /* ============================================================
-   Hiraito · 版式移植（参考落谦）
+   Hiraito · 版式移植（参考一落归谦）
    字体 / 卡片 / 侧栏 / 移动端 / 内页 / 页脚
    ============================================================ */
 
@@ -388,6 +388,7 @@
         width: 34px;
         height: 34px;
         padding: 0;
+        display: flex;
         align-items: center;
         justify-content: center;
         border: 1px solid rgba(60, 60, 67, 0.08);
@@ -399,18 +400,23 @@
     }
 
     #toggle-menu .hamburger-box {
-        width: 18px;
-        height: 18px;
+        width: 15px;
+        height: 12px;
     }
 
     #toggle-menu .hamburger-inner,
     #toggle-menu .hamburger-inner::before,
     #toggle-menu .hamburger-inner::after {
-        width: 18px;
+        width: 15px;
+        height: 1.7px;
     }
 
     #toggle-menu .hamburger-inner::before {
-        top: -6px;
+        top: -4.8px;
+    }
+
+    #toggle-menu .hamburger-inner::after {
+        bottom: -4.8px;
     }
 }
 
@@ -644,6 +650,17 @@
     height: 20px;
 }
 
+.article-meta .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.work-card-meta {
+    margin-top: 4px;
+}
+
 /* ---------- 侧栏部件 ---------- */
 
 .right-sidebar .widget:not(.search-form) {
@@ -858,7 +875,7 @@
     }
 }
 
-/* 把作品信息表格改成落谦式小卡片 */
+/* 把作品信息表格改成一落归谦式小卡片 */
 .post-page .article-content .table-wrapper {
     overflow: visible;
 }
@@ -1068,4 +1085,619 @@ footer.site-footer .powerby a:hover {
 
 :root[data-scheme="dark"] .welcome {
     background: var(--card-background);
+}
+
+/* ---------- 作品页正文：Overview / Spoiler ---------- */
+
+.post-page .article-content .overview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+.post-page .article-content details.spoiler-details {
+    margin: 12px 0;
+    overflow: hidden;
+    border: 1px solid rgba(60, 60, 67, 0.12);
+    border-radius: 16px;
+    background: rgba(248, 248, 250, 0.72);
+}
+
+.post-page .article-content .spoiler-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 13px;
+    font-size: 1.32rem;
+    font-weight: 650;
+    color: var(--body-text-color);
+    cursor: pointer;
+    list-style: none;
+}
+
+.post-page .article-content .spoiler-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.post-page .article-content .spoiler-details > summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    margin: 0 2px 5px 0;
+    border-right: 2px solid var(--card-text-color-tertiary);
+    border-bottom: 2px solid var(--card-text-color-tertiary);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.post-page .article-content .spoiler-details[open] > summary::after {
+    margin-bottom: 0;
+    transform: rotate(-135deg);
+}
+
+.post-page .article-content .spoiler-details > p {
+    margin: 0;
+    padding: 0 13px 13px;
+    color: var(--body-text-color);
+    font-size: var(--article-font-size);
+    line-height: var(--article-line-height);
+}
+
+/* ---------- Developer 平台链接 ---------- */
+
+.post-page .developer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.post-page .developer-links .developer-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid rgba(60, 60, 67, 0.09);
+    border-radius: 11px;
+    background: rgba(248, 249, 251, 0.92);
+    color: #1f2328;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-page .developer-links .developer-link::before {
+    content: "";
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.post-page .developer-links .developer-link:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.post-page .developer-links .developer-link:focus-visible {
+    outline: 3px solid rgba(0, 122, 255, 0.24);
+    outline-offset: 3px;
+}
+
+.post-page .developer-links .developer-link[href*="patreon.com"] {
+    border-color: rgba(255, 66, 77, 0.16);
+    background: rgba(255, 66, 77, 0.055);
+}
+
+.post-page .developer-links .developer-link[href*="patreon.com"]::before {
+    background-image: url("../icons/brands/patreon.svg");
+}
+
+.post-page .developer-links .developer-link[href*="itch.io"] {
+    border-color: rgba(250, 92, 92, 0.16);
+    background: rgba(250, 92, 92, 0.055);
+}
+
+.post-page .developer-links .developer-link[href*="itch.io"]::before {
+    background-image: url("../icons/brands/itchio.svg");
+}
+
+.post-page .developer-links .developer-link[href*="buymeacoffee.com"] {
+    border-color: rgba(0, 122, 255, 0.14);
+    background: rgba(0, 122, 255, 0.08);
+    color: #007aff;
+}
+
+.post-page .developer-links .developer-link[href*="buymeacoffee.com"]::before {
+    flex-basis: 15px;
+    width: 15px;
+    height: 15px;
+    background-image: url("../icons/brands/buymeacoffee.svg");
+}
+
+.post-page .developer-links .developer-link[href*="discord.com"] {
+    border-color: rgba(88, 101, 242, 0.16);
+    background: rgba(88, 101, 242, 0.055);
+}
+
+.post-page .developer-links .developer-link[href*="discord.com"]::before {
+    background-image: url("../icons/brands/discord.svg");
+}
+
+.post-page .developer-links .developer-link[href*="subscribestar."] {
+    border-color: rgba(0, 150, 136, 0.18);
+    background: rgba(0, 150, 136, 0.055);
+}
+
+.post-page .developer-links .developer-link[href*="subscribestar."]::before {
+    background-image: url("../icons/brands/subscribestar.png");
+}
+
+.post-page .developer-links .developer-link[href*="ko-fi.com"] {
+    border-color: rgba(255, 94, 91, 0.17);
+    background: rgba(255, 94, 91, 0.055);
+}
+
+.post-page .developer-links .developer-link[href*="ko-fi.com"]::before {
+    background-image: url("../icons/brands/kofi.svg");
+}
+
+/* ---------- Notes：博文更新日志 ---------- */
+
+.post-page .article-content details.note-card {
+    margin: 10px 0;
+    overflow: hidden;
+    border: 1px solid rgba(60, 60, 67, 0.09);
+    border-radius: 15px;
+    background: rgba(248, 248, 250, 0.72);
+}
+
+.post-page .article-content details.note-card[open] {
+    border-color: rgba(0, 122, 255, 0.28);
+    background: rgba(244, 250, 255, 0.9);
+}
+
+.post-page .article-content .note-card > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.post-page .article-content .note-card > summary::-webkit-details-marker {
+    display: none;
+}
+
+.post-page .note-icon {
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(0, 122, 255, 0.1);
+    color: #007aff;
+}
+
+.post-page .note-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.post-page .note-head {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-page .note-head strong {
+    color: var(--body-text-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.post-page .note-head small {
+    color: var(--card-text-color-secondary);
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+.post-page .note-chevron {
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    margin: 0 4px 4px auto;
+    border-right: 2px solid var(--card-text-color-tertiary);
+    border-bottom: 2px solid var(--card-text-color-tertiary);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.post-page .note-card[open] .note-chevron {
+    margin-bottom: 0;
+    transform: rotate(-135deg);
+}
+
+.post-page .note-body {
+    padding: 0 13px 12px;
+}
+
+.post-page .update-entry {
+    position: relative;
+    padding: 9px 0 12px 22px;
+}
+
+.post-page .update-entry::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #34c759;
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.14);
+}
+
+.post-page .update-entry::after {
+    content: "";
+    position: absolute;
+    top: 25px;
+    bottom: -4px;
+    left: 6px;
+    width: 1px;
+    background: rgba(60, 60, 67, 0.12);
+}
+
+.post-page .update-entry:last-child::after {
+    display: none;
+}
+
+.post-page .update-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-page .update-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.post-page .update-version {
+    color: var(--body-text-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.post-page .update-time {
+    color: var(--card-text-color-secondary);
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.post-page .update-detail {
+    color: var(--card-text-color-secondary);
+    font-size: 1.25rem;
+}
+
+:root[data-scheme="dark"] .post-page .article-content details.spoiler-details,
+:root[data-scheme="dark"] .post-page .article-content details.note-card {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-scheme="dark"] .post-page .article-content details.note-card[open] {
+    border-color: rgba(10, 132, 255, 0.4);
+    background: rgba(10, 132, 255, 0.07);
+}
+
+:root[data-scheme="dark"] .post-page .developer-links .developer-link {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.045);
+    color: #f2f2f7;
+}
+
+:root[data-scheme="dark"] .post-page .developer-links .developer-link[href*="buymeacoffee.com"] {
+    border-color: rgba(10, 132, 255, 0.3);
+    background: rgba(10, 132, 255, 0.12);
+    color: #7fc1ff;
+}
+
+:root[data-scheme="dark"] .post-page .note-body .update-time,
+:root[data-scheme="dark"] .post-page .note-body .update-detail {
+    color: var(--card-text-color-tertiary);
+}
+
+@media (max-width: 767px) {
+    .post-page .article-content .overview-image {
+        border-radius: 14px;
+    }
+}
+
+/* ---------- Download 标签式下载区 ---------- */
+
+.post-page .article-content .download-hub {
+    margin: 12px 0 10px;
+    overflow: hidden;
+    border: 1px solid var(--card-separator-color);
+    border-radius: 15px;
+    background: var(--card-background);
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+}
+
+.post-page .download-tabs {
+    display: grid;
+    grid-template-columns: repeat(var(--download-tab-count, 2), minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    background: rgba(118, 118, 128, 0.067);
+}
+
+.post-page .download-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--card-text-color-main);
+    font: inherit;
+    font-size: 1.24rem;
+    font-weight: 650;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.post-page .download-tab svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.post-page .download-tab:nth-child(1) svg {
+    color: #007aff;
+}
+
+.post-page .download-tab:nth-child(2) svg {
+    color: #34c759;
+}
+
+.post-page .download-tab:hover {
+    color: var(--accent-color);
+}
+
+.post-page .download-tab.is-active {
+    border-color: var(--card-separator-color);
+    background: var(--card-background);
+    color: var(--card-text-color-main);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.post-page .download-tab:focus-visible {
+    outline: 3px solid rgba(0, 122, 255, 0.24);
+    outline-offset: 2px;
+}
+
+.post-page .download-panel {
+    display: none;
+}
+
+.post-page .download-panel.is-active {
+    display: block;
+}
+
+.post-page .download-panel-inner {
+    padding: 12px 13px 14px;
+}
+
+.post-page .download-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.post-page .download-title {
+    flex: 1 1 220px;
+    margin: 0;
+    color: var(--card-text-color-main);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.post-page .download-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.post-page .download-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 8px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.15rem;
+}
+
+.post-page .download-note {
+    margin: 8px 0 0;
+    color: var(--card-text-color-secondary);
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.post-page .download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.post-page .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid rgba(0, 122, 255, 0.14);
+    border-radius: 11px;
+    background: rgba(0, 122, 255, 0.08);
+    color: #007aff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.post-page .download-btn::before {
+    content: "";
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    background: url("../icons/brands/download.svg") center / contain no-repeat;
+}
+
+.post-page .download-btn:hover {
+    opacity: 1;
+    background: rgba(0, 122, 255, 0.13);
+    color: #007aff;
+}
+
+.post-page .download-btn.is-disabled {
+    border-color: rgba(60, 60, 67, 0.09);
+    background: rgba(118, 118, 128, 0.07);
+    color: var(--card-text-color-tertiary);
+    cursor: not-allowed;
+}
+
+.post-page .download-btn.is-disabled::before {
+    display: none;
+}
+
+.post-page .download-mirrors {
+    font-size: 1.3rem;
+}
+
+.post-page .download-mirrors > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid var(--card-separator-color);
+    border-radius: 11px;
+    background: var(--card-background);
+    color: var(--card-text-color-main);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.post-page .download-mirrors > summary::-webkit-details-marker {
+    display: none;
+}
+
+.post-page .download-mirrors > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: 4px;
+    border-right: 2px solid var(--card-text-color-tertiary);
+    border-bottom: 2px solid var(--card-text-color-tertiary);
+    transform: rotate(45deg);
+}
+
+.post-page .download-mirrors[open] > summary::after {
+    transform: rotate(-135deg);
+}
+
+.post-page .download-mirrors ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    line-height: 1.8;
+}
+
+.post-page .article-content .download-empty {
+    margin: 12px 0 10px;
+    padding: 13px 14px;
+    border: 1px solid var(--card-separator-color);
+    border-radius: 15px;
+    background: var(--card-background);
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-scheme="dark"] .post-page .download-tabs {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-scheme="dark"] .post-page .download-tab.is-active {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f2f2f7;
+}
+
+:root[data-scheme="dark"] .post-page .download-title,
+:root[data-scheme="dark"] .post-page .download-mirrors > summary {
+    color: #f2f2f7;
+}
+
+:root[data-scheme="dark"] .post-page .download-meta,
+:root[data-scheme="dark"] .post-page .download-note,
+:root[data-scheme="dark"] .post-page .download-meta strong {
+    color: var(--card-text-color-tertiary);
+}
+
+/* ---------- 圆角标题竖条 ---------- */
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+    border-inline-start: 0;
+}
+
+.article-content h1::before,
+.article-content h2::before,
+.article-content h3::before,
+.article-content h4::before,
+.article-content h5::before,
+.article-content h6::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--heading-border-size);
+    border-radius: 999px;
+    background: var(--accent-color);
+    pointer-events: none;
 }

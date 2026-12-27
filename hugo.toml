@@ -60,10 +60,10 @@ enableEmoji = true
 
   [params.dateFormat]
     published = "2006年01月02日"
-    lastUpdated = "2006年01月02日"
+    lastUpdated = "2006年01月02日 15:04"
 
   [params.sidebar]
-    subtitle = "视觉小说爱好者"
+    subtitle = "Time waits for no one."
     avatar = "img/avatar.png"
 
   [params.article]

@@ -10,21 +10,23 @@
 
 - 首页：欢迎语 + 卡片文章列表 + 搜索 / 最近更新 / 归档 / 分类 / 标签
 - 作品索引 `/works/`：按**类型 / 状态 / 平台**筛选，按最后更新或标题排序
-- 作品页：作品信息表、状态与版本徽章、内容说明、统一下载区、版本记录
+- 作品页：Overview、Details 信息卡、Developer、Notes、Download 标签式下载区、版本记录
 - 页面：关于、搜索、归档、RSS
 - 支持亮 / 暗色模式，手机自适应
-- 作者：平瀬維；身份：视觉小说爱好者
+- 作者：平瀬維；首页签名：Time waits for no one.
 - 侧栏社交：GitHub、邮箱；关于页另有 RSS
 
 > 《野猫》v0.4 全收集 v6 的中英 PDF 已经放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬維。
 
 ## 外观与版式
 
-- 版式参考 [落谦](https://luoqian29.github.io/)；手机和电脑分别适配。
+- 版式参考 [一落归谦](https://luoqian29.github.io/)；手机和电脑分别适配。
 - 字体：DM Sans（正文）、Lexend（标题）、JetBrains Mono（代码），文件在 `static/fonts/`；另附文源圆体可选字体。
 - 图标：Tabler Icons（内联 SVG）。
 - 版式样式：`assets/scss/hiraito-theme.scss`；单页返回按钮与隐藏左侧栏：`layouts/single.html`；页脚统计：`layouts/_partials/footer/footer.html`。
 - 电脑首页保留左侧栏与右侧栏；手机首页资料区居中，菜单为汉堡浮层；文章页在手机和电脑上都隐藏左侧栏，并显示返回按钮。
+- 文章和卡片日期区显示「发布时间 + 最后更新时间（含时分）」；作品徽章只保留状态、版本与平台。
+- 作品页正文参考一落归谦的《野猫》页：Overview / Spoiler、Details、Developer、Notes 与 Download；未加入 Preview / Help。
 
 ## 目录
 
@@ -47,7 +49,7 @@
 │   └── _shortcodes/downloads.html # 统一下载区
 ├── assets/scss/
 │   ├── custom.scss        # 作品索引 / 下载区等自定义样式
-│   └── hiraito-theme.scss # 落谦版式移植
+│   └── hiraito-theme.scss # 一落归谦版式移植
 ├── i18n/zh.toml           # 中文文案覆盖（深色模式等）
 ├── static/fonts/          # DM Sans / Lexend / JetBrains Mono / 文源圆体
 ├── assets/img/avatar.png  # 头像（由原图中心裁剪为 600×600）
@@ -93,7 +95,7 @@ title = "Hiraito"
 copyright = "平瀬維"
 
 [params.sidebar]
-    subtitle = "视觉小说爱好者"
+    subtitle = "Time waits for no one."
     avatar = "img/avatar.png"       # 头像（放在 assets/img/）
 
 [[menu.social]]

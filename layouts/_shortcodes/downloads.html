@@ -1,56 +1,82 @@
 {{- $downloads := .Page.Params.downloads -}}
 {{- $pageVersion := .Page.Params.version -}}
 {{- if $downloads -}}
-<div class="downloads">
-    {{- range $d := $downloads }}
-    <section class="download-card">
-        <div class="download-head">
-            <h3 class="download-title">{{ $d.name | default "下载文件" }}</h3>
-            {{- with $d.version }}<span class="work-badge version">版本 {{ . }}</span>{{- end }}
-            {{- with $d.date }}<span class="work-badge updated">更新 {{ . }}</span>{{- end }}
-        </div>
-        <div class="download-meta">
-            {{- with $d.file }}<span>文件 <strong>{{ . }}</strong></span>{{- end }}
-            {{- with $d.size }}<span>大小 <strong>{{ . }}</strong></span>{{- end }}
-            {{- with $d.sha256 }}
-                <span class="download-sha">SHA-256 <code>{{ . }}</code>
-                    <button type="button" class="copy-btn" data-copy="{{ . }}">复制</button>
-                </span>
-            {{- end }}
-        </div>
-        {{- with $d.note }}<p class="download-note">{{ . }}</p>{{- end }}
-        <div class="download-actions">
-            {{- if $d.url }}
-                {{- $href := $d.url -}}
-                {{- $external := hasPrefix $href "http" -}}
-                {{- if not $external }}{{ $href = (replaceRE "^/+" "" $href) | relURL }}{{ end -}}
-                <a class="download-btn" href="{{ $href }}"
-                    {{- if $external }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>主下载</a>
-            {{- else }}
-                <span class="download-btn is-disabled">主下载 · 链接待补</span>
-            {{- end }}
-            {{- with $d.mirrors }}
-            <details class="download-mirrors">
-                <summary>备用镜像（{{ len . }}）</summary>
-                <ul>
-                    {{- range $m := . }}
-                        <li>
-                            {{- if $m.url }}
-                                {{- $mhref := $m.url -}}
-                                {{- $mexternal := hasPrefix $mhref "http" -}}
-                                {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
-                                <a href="{{ $mhref }}" {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>{{ $m.name | default "备用线路" }}</a>
-                            {{- else }}
-                                <span>{{ $m.name | default "备用线路" }} · 待补</span>
-                            {{- end }}
-                        </li>
-                    {{- end }}
-                </ul>
-            </details>
-            {{- end }}
-        </div>
-    </section>
+{{- $uid := .Page.File.UniqueID -}}
+{{- $hasTabs := gt (len $downloads) 1 -}}
+<div class="download-hub" data-download-hub>
+    {{- if $hasTabs }}
+    <div class="download-tabs" role="tablist" aria-label="下载文件" style="--download-tab-count: {{ len $downloads }};">
+        {{- range $i, $d := $downloads }}
+        <button type="button" class="download-tab{{ if eq $i 0 }} is-active{{ end }}"
+            id="download-tab-{{ $uid }}-{{ $i }}"
+            role="tab"
+            aria-controls="download-panel-{{ $uid }}-{{ $i }}"
+            aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">
+            {{- with $d.tabIcon }}{{ partial "helper/icon" . }}{{- end }}
+            <span>{{ $d.tab | default (printf "文件 %d" (add $i 1)) }}</span>
+        </button>
+        {{- end }}
+    </div>
     {{- end }}
+    <div class="download-panels">
+        {{- range $i, $d := $downloads }}
+        <section class="download-panel{{ if eq $i 0 }} is-active{{ end }}"
+            id="download-panel-{{ $uid }}-{{ $i }}"
+            role="tabpanel"
+            {{- if $hasTabs }} aria-labelledby="download-tab-{{ $uid }}-{{ $i }}"{{- end }}
+            {{- if ne $i 0 }} hidden{{- end }}>
+            <div class="download-panel-inner">
+                <div class="download-head">
+                    <h3 class="download-title">{{ $d.name | default "下载文件" }}</h3>
+                    <div class="download-flags">
+                        {{- with $d.version }}<span class="work-badge version">版本 {{ . }}</span>{{- end }}
+                        {{- with $d.date }}<span class="work-badge updated">更新 {{ . }}</span>{{- end }}
+                    </div>
+                </div>
+                <div class="download-meta">
+                    {{- with $d.file }}<span>文件 <strong>{{ . }}</strong></span>{{- end }}
+                    {{- with $d.size }}<span>大小 <strong>{{ . }}</strong></span>{{- end }}
+                    {{- with $d.sha256 }}
+                        <span class="download-sha">SHA-256 <code>{{ . }}</code>
+                            <button type="button" class="copy-btn" data-copy="{{ . }}">复制</button>
+                        </span>
+                    {{- end }}
+                </div>
+                {{- with $d.note }}<p class="download-note">{{ . }}</p>{{- end }}
+                <div class="download-actions">
+                    {{- if $d.url }}
+                        {{- $href := $d.url -}}
+                        {{- $external := hasPrefix $href "http" -}}
+                        {{- if not $external }}{{ $href = (replaceRE "^/+" "" $href) | relURL }}{{ end -}}
+                        <a class="download-btn" href="{{ $href }}"
+                            {{- if $external }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>主下载</a>
+                    {{- else }}
+                        <span class="download-btn is-disabled">主下载 · 链接待补</span>
+                    {{- end }}
+                    {{- with $d.mirrors }}
+                    <details class="download-mirrors">
+                        <summary>备用镜像（{{ len . }}）</summary>
+                        <ul>
+                            {{- range $m := . }}
+                                <li>
+                                    {{- if $m.url }}
+                                        {{- $mhref := $m.url -}}
+                                        {{- $mexternal := hasPrefix $mhref "http" -}}
+                                        {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
+                                        <a href="{{ $mhref }}" {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>{{ $m.name | default "备用线路" }}</a>
+                                    {{- else }}
+                                        <span>{{ $m.name | default "备用线路" }} · 待补</span>
+                                    {{- end }}
+                                </li>
+                            {{- end }}
+                        </ul>
+                    </details>
+                    {{- end }}
+                </div>
+            </div>
+        </section>
+        {{- end }}
+    </div>
 </div>
 {{- else -}}
 <div class="download-empty">
