@@ -485,10 +485,10 @@
 #main-menu #dark-mode-toggle,
 #main-menu #dynamic-island-toggle {
     display: grid;
-    grid-template-columns: 20px minmax(0, auto);
+    grid-template-columns: 20px 46px;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
     min-height: 42px;
     padding: 7px 10px;
     border-radius: 12px;
@@ -576,7 +576,7 @@
     #main-menu .menu-bottom-section ol a,
     #main-menu #dark-mode-toggle,
     #main-menu #dynamic-island-toggle {
-        grid-template-columns: 18px minmax(0, auto);
+        grid-template-columns: 20px 46px;
         gap: 10px;
         min-height: 36px;
         padding: 6px 8px;
@@ -585,8 +585,8 @@
     }
 
     #main-menu svg {
-        width: 19px;
-        height: 19px;
+        width: 20px;
+        height: 20px;
     }
 }
 
@@ -642,6 +642,18 @@
 
 .article-list article:nth-child(5n+5) .article-category a {
     background: #6b69d6;
+    color: #fff;
+}
+
+.article-list article .article-category a[href*="/categories/%E6%94%BB%E7%95%A5/" i],
+.post-page .main-article .article-category a[href*="/categories/%E6%94%BB%E7%95%A5/" i] {
+    background: #df7988;
+    color: #fff;
+}
+
+.article-list article .article-category a[href*="/categories/%E6%B1%89%E5%8C%96/" i],
+.post-page .main-article .article-category a[href*="/categories/%E6%B1%89%E5%8C%96/" i] {
+    background: #0177b8;
     color: #fff;
 }
 
@@ -1085,6 +1097,14 @@ footer.site-footer .powerby a:hover {
 
 .works-list .work-card:nth-child(5n+5) .work-card-kicker {
     background: #6b69d6;
+}
+
+.works-list .work-card[data-type="攻略"] .work-card-kicker {
+    background: #df7988;
+}
+
+.works-list .work-card[data-type="汉化"] .work-card-kicker {
+    background: #0177b8;
 }
 
 :root[data-scheme="dark"] footer.site-footer .powerby a,
@@ -1683,65 +1703,126 @@ footer.site-footer .powerby a:hover {
 
 .post-page .download-modules {
     display: grid;
-    gap: 8px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--card-separator-color);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
 }
 
 .post-page .download-module {
+    overflow: hidden;
+    border: 1px solid rgba(60, 60, 67, 0.1);
+    border-radius: 12px;
+    background: var(--card-background);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.024);
+}
+
+.post-page .download-module-summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 9px 10px 9px 12px;
-    border: 1px solid var(--card-separator-color);
-    border-radius: 12px;
-    background: rgba(118, 118, 128, 0.035);
+    gap: 9px;
+    min-height: 45px;
+    padding: 9px 13px;
+    color: var(--card-text-color-main);
+    cursor: pointer;
+    list-style: none;
+}
+
+.post-page .download-module-summary::-webkit-details-marker {
+    display: none;
+}
+
+.post-page .download-module-summary::marker {
+    content: "";
+}
+
+.post-page .download-module-summary:focus-visible {
+    outline: 3px solid rgba(0, 122, 255, 0.24);
+    outline-offset: -3px;
+}
+
+.post-page .download-module-icon {
+    display: flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: var(--card-text-color-secondary);
+}
+
+.post-page .download-module-icon svg {
+    width: 18px;
+    height: 18px;
 }
 
 .post-page .download-module-title {
+    flex: 1;
+    min-width: 0;
     color: var(--card-text-color-main);
-    font-size: 1.35rem;
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.post-page .download-module-tag {
+    flex: 0 0 auto;
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: rgba(118, 118, 128, 0.1);
+    color: var(--card-text-color-secondary);
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.7;
+}
+
+.post-page .download-module-caret {
+    display: block;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+    border-right: 2px solid var(--card-text-color-tertiary);
+    border-bottom: 2px solid var(--card-text-color-tertiary);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.post-page .download-module[open] .download-module-caret {
+    transform: rotate(225deg);
+}
+
+.post-page .download-module-body {
+    padding: 10px 13px 12px 40px;
+    border-top: 1px solid var(--card-separator-color);
+    background: rgba(118, 118, 128, 0.02);
+}
+
+.post-page .download-module-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.post-page .download-module-meta .download-meta-label {
+    color: var(--card-text-color-tertiary);
+}
+
+.post-page .download-module-meta strong {
+    color: var(--card-text-color-main);
     font-weight: 600;
-    line-height: 1.4;
 }
 
-.post-page .download-icon-btn {
-    display: inline-flex;
-    flex: 0 0 38px;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid rgba(0, 122, 255, 0.14);
-    border-radius: 11px;
-    background: rgba(0, 122, 255, 0.08);
-    text-decoration: none;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+.post-page .download-module-body .download-actions {
+    margin-top: 9px;
 }
 
-.post-page .download-icon-btn::before {
-    content: "";
-    width: 17px;
-    height: 17px;
-    background: url("../icons/brands/download.svg") center / contain no-repeat;
-}
-
-.post-page .download-icon-btn:hover {
-    background: rgba(0, 122, 255, 0.13);
-    transform: translateY(-1px);
-}
-
-.post-page .download-icon-btn.is-disabled {
-    border-color: var(--card-separator-color);
-    background: rgba(118, 118, 128, 0.07);
-    opacity: 0.6;
-}
-
-.post-page .download-icon-btn:focus-visible {
-    outline: 3px solid rgba(0, 122, 255, 0.24);
-    outline-offset: 2px;
+.post-page .download-module-btn {
+    min-height: 36px;
+    font-size: 1.25rem;
 }
 
 .post-page .article-content .download-empty {
@@ -1772,6 +1853,15 @@ footer.site-footer .powerby a:hover {
 :root[data-scheme="dark"] .post-page .download-note,
 :root[data-scheme="dark"] .post-page .download-meta strong {
     color: var(--card-text-color-tertiary);
+}
+
+:root[data-scheme="dark"] .post-page .download-module {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-scheme="dark"] .post-page .download-module-tag {
+    background: rgba(255, 255, 255, 0.08);
+    color: #d1d1d6;
 }
 
 /* ---------- 灵动岛 / 顶部音乐播放器 ---------- */
@@ -2056,7 +2146,11 @@ footer.site-footer .powerby a:hover {
     cursor: pointer;
 }
 
-.hiraito-player-pause-icon {
+.hiraito-player-play .hiraito-play-icon {
+    display: block;
+}
+
+.hiraito-player-play .hiraito-pause-icon {
     display: none;
 }
 

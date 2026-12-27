@@ -10,13 +10,15 @@
 
 - 首页：欢迎语 + 卡片文章列表 + 搜索 / 最近更新 / 归档 / 分类 / 标签
 - 作品索引 `/works/`：按**类型 / 状态 / 平台**筛选，按最后更新或标题排序
-- 作品页：Overview、Details 信息卡、Developer、Notes、Download 标签式下载区
+- 作品页：标题/封面、Details 信息卡、Developer、Notes、Download 折叠模块；Overview / Spoiler 版式另存，供后续文章复用
 - 页面：关于、搜索、归档、RSS
 - 支持亮 / 暗色模式，手机自适应
 - 作者：平瀬維；首页签名：Time waits for no one.
 - 侧栏社交：GitHub、邮箱；关于页另有 RSS
 
-> 《野猫》v0.4 的选项 / 推荐路线 / 全收集三册、中英共六本 PDF 已放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬 維。
+> 《野猫》v0.4 的选项攻略 / 推荐路线 / 全收集三册、中英共六本 PDF 已放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬 維。
+
+> `Being a DIK 中文本地化项目` 目前是 `draft: true`，暂未上线；做好后再取消 draft。
 
 ## 外观与版式
 
@@ -60,6 +62,7 @@
 ├── assets/img/avatar.png  # 头像（由原图中心裁剪为 600×600）
 ├── static/favicon.png     # 站点图标
 ├── themes/hugo-theme-stack # 主题（已内置，不需要联网拉取）
+├── snippets/              # 暂存的版式片段（如《野猫》Overview / Details）
 ├── .github/workflows/     # 推送到 GitHub 后自动构建发布
 └── public/                # 构建产物（本地预览用，已 gitignore）
 ```
@@ -159,27 +162,25 @@ downloads: []
 
 ```yaml
 downloads:
-  - name: "《作品名》v1.0 全收集 · 中文 PDF"
-    tab: "中文"
+  - tab: "中文"
     tabIcon: "book"
     lang: "zh"
-    file: "全收集.pdf"
-    size: "7.0 MB"
-    url: "/downloads/全收集.pdf"
     modules:
-      - title: "选项"
+      - title: "选项攻略"
+        icon: "list-check"
         file: "选项.pdf"
         size: "3.0 MB"
         url: "/downloads/选项.pdf"
       - title: "推荐路线"
+        icon: "route"
         file: "推荐路线.pdf"
         size: "4.0 MB"
         url: "/downloads/推荐路线.pdf"
 ```
 
 - 一组标签对应一个语言版本；`lang: "zh"` 用中文标签（文件 / 大小 / 下载），`lang: "en"` 用英文标签（File / Size / Download），英文面板内不出现中文。
-- 每组一个主下载，下面可加 `modules`；模块按钮只显示图标，`aria-label` 会带上模块标题。
-- 页面不再显示版本、更新日期、SHA-256 和备注；没有 `url` 时按钮显示「链接待补」或「Download」，`downloads` 为空时整段显示「下载尚未开放」。
+- 下载区只显示 `modules`；每个模块是可展开的卡片，默认收齐，点开后才显示文件名、大小和下载按钮。`icon` 取 `assets/icons/` 中的图标名，`tag` 默认为 `PDF`。
+- 页面不再显示主下载、版本、更新日期、SHA-256、备注和标签；没有 `url` 时按钮显示「链接待补」或「Download」，`downloads` 为空时整段显示「下载尚未开放」。
 - 站内文件可放到 `static/downloads/`，`url` 写 `/downloads/文件名`（Hugo 会带上 `/Hiraito/` 前缀）。
 
 ### 灵动岛播放器

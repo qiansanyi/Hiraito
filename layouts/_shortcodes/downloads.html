@@ -31,59 +31,35 @@
             {{- $sizeLabel := cond $isEn "Size" "大小" -}}
             {{- $downloadLabel := cond $isEn "Download" "下载" -}}
             <div class="download-panel-inner">
-                <div class="download-head">
-                    <h3 class="download-title">{{ $d.name | default "下载文件" }}</h3>
-                </div>
-                <div class="download-meta">
-                    {{- with $d.file }}<span>{{ $fileLabel }} <strong>{{ . }}</strong></span>{{- end }}
-                    {{- with $d.size }}<span>{{ $sizeLabel }} <strong>{{ . }}</strong></span>{{- end }}
-                </div>
-                <div class="download-actions">
-                    {{- if $d.url }}
-                        {{- $href := $d.url -}}
-                        {{- $external := hasPrefix $href "http" -}}
-                        {{- if not $external }}{{ $href = (replaceRE "^/+" "" $href) | relURL }}{{ end -}}
-                        <a class="download-btn" href="{{ $href }}"
-                            {{- if $external }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>{{ $downloadLabel }}</a>
-                    {{- else }}
-                        <span class="download-btn is-disabled">{{ $downloadLabel }} · {{ cond $isEn "link pending" "链接待补" }}</span>
-                    {{- end }}
-                    {{- with $d.mirrors }}
-                    <details class="download-mirrors">
-                        <summary>备用镜像（{{ len . }}）</summary>
-                        <ul>
-                            {{- range $m := . }}
-                                <li>
-                                    {{- if $m.url }}
-                                        {{- $mhref := $m.url -}}
-                                        {{- $mexternal := hasPrefix $mhref "http" -}}
-                                        {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
-                                        <a href="{{ $mhref }}" {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $d.file }} download="{{ $d.file }}"{{- else }} download{{- end }}>{{ $m.name | default "备用线路" }}</a>
-                                    {{- else }}
-                                        <span>{{ $m.name | default "备用线路" }} · 待补</span>
-                                    {{- end }}
-                                </li>
-                            {{- end }}
-                        </ul>
-                    </details>
-                    {{- end }}
-                </div>
                 {{- with $d.modules }}
                 <div class="download-modules">
                     {{- range $m := . }}
-                    <div class="download-module">
-                        <span class="download-module-title">{{ $m.title }}</span>
-                        {{- if $m.url }}
-                            {{- $mhref := $m.url -}}
-                            {{- $mexternal := hasPrefix $mhref "http" -}}
-                            {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
-                            <a class="download-icon-btn" href="{{ $mhref }}"
-                                {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $m.file }} download="{{ $m.file }}"{{- else }} download{{- end }}
-                                aria-label="{{ printf "%s %s" $downloadLabel $m.title }}" title="{{ $downloadLabel }}"></a>
-                        {{- else }}
-                            <span class="download-icon-btn is-disabled" aria-label="{{ $downloadLabel }}"></span>
-                        {{- end }}
-                    </div>
+                    {{- $moduleIcon := $m.icon | default "book" -}}
+                    <details class="download-module">
+                        <summary class="download-module-summary">
+                            <span class="download-module-icon" aria-hidden="true">{{ partial "helper/icon" $moduleIcon }}</span>
+                            <span class="download-module-title">{{ $m.title }}</span>
+                            <span class="download-module-tag">{{ $m.tag | default "PDF" }}</span>
+                            <span class="download-module-caret" aria-hidden="true"></span>
+                        </summary>
+                        <div class="download-module-body">
+                            <div class="download-module-meta">
+                                {{- with $m.file }}<span><span class="download-meta-label">{{ $fileLabel }}</span> <strong>{{ . }}</strong></span>{{- end }}
+                                {{- with $m.size }}<span><span class="download-meta-label">{{ $sizeLabel }}</span> <strong>{{ . }}</strong></span>{{- end }}
+                            </div>
+                            <div class="download-actions">
+                                {{- if $m.url }}
+                                    {{- $mhref := $m.url -}}
+                                    {{- $mexternal := hasPrefix $mhref "http" -}}
+                                    {{- if not $mexternal }}{{ $mhref = (replaceRE "^/+" "" $mhref) | relURL }}{{ end -}}
+                                    <a class="download-btn download-module-btn" href="{{ $mhref }}"
+                                        {{- if $mexternal }} target="_blank" rel="noopener noreferrer"{{- else if $m.file }} download="{{ $m.file }}"{{- else }} download{{- end }}>{{ $downloadLabel }}</a>
+                                {{- else }}
+                                    <span class="download-btn is-disabled">{{ $downloadLabel }} · {{ cond $isEn "link pending" "链接待补" }}</span>
+                                {{- end }}
+                            </div>
+                        </div>
+                    </details>
                     {{- end }}
                 </div>
                 {{- end }}

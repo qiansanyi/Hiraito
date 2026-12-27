@@ -1,10 +1,11 @@
 ---
 title: "Being a DIK 中文本地化项目"
-description: "一个面向 Being a DIK 的中文本地化项目，当前进行中。"
+description: "Being a DIK [v0.8.3 / 0.12.1] [DrPinkCake]"
 date: 2026-12-26T20:00:00+08:00
-lastmod: 2026-12-27T14:05:00+08:00
+lastmod: 2026-12-27T18:40:00+08:00
 slug: "being-a-dik"
 image: "cover.png"
+draft: true
 categories: ["汉化"]
 tags: ["Being a DIK", "中文本地化", "进行中"]
 work: true
