@@ -1,12 +1,17 @@
 {{ define "main" }}
     <div class="welcome" aria-label="欢迎">
-        <p class="welcome-line">
-            <span class="wave" aria-hidden="true">👋</span>
-            <span class="jump" style="--d:0s">Welcome</span>
-            <span class="jump" style="--d:.08s">To</span>
-            <span class="jump welcome-accent" style="--d:.16s">H</span><span class="jump welcome-accent" style="--d:.24s">i</span><span class="jump welcome-accent" style="--d:.32s">r</span><span class="jump welcome-accent" style="--d:.40s">a</span><span class="jump welcome-accent" style="--d:.48s">i</span><span class="jump welcome-accent" style="--d:.56s">t</span><span class="jump welcome-accent" style="--d:.64s">o</span>
+        <p>
+            <span class="shake" aria-hidden="true">👋</span>
+            <span class="jump-text1">Welcome</span>
+            <span class="jump-text2">To</span>
+            <span class="jump-text3" style="color:#f0b6b5">H</span>
+            <span class="jump-text4" style="color:#f0b6b5">i</span>
+            <span class="jump-text5" style="color:#f0b6b5">r</span>
+            <span class="jump-text6" style="color:#f0b6b5">a</span>
+            <span class="jump-text7" style="color:#f0b6b5">i</span>
+            <span class="jump-text8" style="color:#f0b6b5">t</span>
+            <span class="jump-text9" style="color:#f0b6b5">o</span>
         </p>
-        <p class="welcome-sub">攻略 · 汉化 · 研究</p>
     </div>
 
     {{- $paginator := partial "helper/paginator.html" . -}}

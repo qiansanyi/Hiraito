@@ -1,0 +1,29 @@
+{{- $posts := where .Site.RegularPages "Section" "post" -}}
+{{- $count := len $posts -}}
+{{- $words := 0 -}}
+{{- range $posts -}}
+    {{- $words = add $words .WordCount -}}
+{{- end -}}
+{{- $since := .Site.Params.footer.since -}}
+{{- $thisYear := now.Format "2006" -}}
+<footer class="site-footer">
+    <section class="copyright">
+        &copy;
+        {{- if and $since (ne (printf "%v" $since) $thisYear) }} {{ $since }} - {{ end }}
+        {{ $thisYear }} {{ .Site.Copyright }}
+    </section>
+
+    <section class="count_info">
+        <div><span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span></div>
+        <div>
+            共发表 {{ $count }} 篇文章 · 总计
+            {{- if ge $words 1000 }} {{ printf "%.2fk" (div (float $words) 1000.0) }}{{- else }} {{ $words }}{{- end }} 字
+        </div>
+    </section>
+
+    <section class="powerby">
+        {{ T "footer.builtWith" (dict "Generator" `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>`) | safeHTML }}<br/>
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener">Stack</a></b> 由 Jimmy 设计，<span class="footer-signature">{{ .Site.Copyright }}</span> 改<br/>
+        <span class="footer-signature">版式参考 <a href="https://luoqian29.github.io/" target="_blank" rel="noopener">落谦</a></span>
+    </section>
+</footer>

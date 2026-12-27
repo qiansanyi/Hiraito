@@ -16,7 +16,15 @@
 - 作者：平瀬維；身份：视觉小说爱好者
 - 侧栏社交：GitHub、邮箱；关于页另有 RSS
 
-> 《野猫》v0.4 100% 补全路线 v6 的中英 PDF 已经放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬維。
+> 《野猫》v0.4 全收集 v6 的中英 PDF 已经放在 `static/downloads/` 并写入下载区；英文版作者保留 Hiraito，中文版作者平瀬維。
+
+## 外观与版式
+
+- 版式参考 [落谦](https://luoqian29.github.io/)；手机和电脑分别适配。
+- 字体：DM Sans（正文）、Lexend（标题）、JetBrains Mono（代码），文件在 `static/fonts/`；另附文源圆体可选字体。
+- 图标：Tabler Icons（内联 SVG）。
+- 版式样式：`assets/scss/hiraito-theme.scss`；单页返回按钮与隐藏左侧栏：`layouts/single.html`；页脚统计：`layouts/_partials/footer/footer.html`。
+- 电脑首页保留左侧栏与右侧栏；手机首页资料区居中，菜单为汉堡浮层；文章页在手机和电脑上都隐藏左侧栏，并显示返回按钮。
 
 ## 目录
 
@@ -31,9 +39,17 @@
 │   └── page/              # 关于、搜索、归档、作品索引
 ├── layouts/
 │   ├── home.html          # 首页（欢迎语）
+│   ├── single.html        # 文章页（返回按钮，隐藏左侧栏）
 │   ├── page/works.html    # 作品索引页（筛选/排序）
+│   ├── _partials/
+│   │   ├── footer/footer.html      # 统计页脚
+│   │   └── widget/taxonomy.html    # 分类 / 标签计数
 │   └── _shortcodes/downloads.html # 统一下载区
-├── assets/scss/custom.scss# 自定义样式
+├── assets/scss/
+│   ├── custom.scss        # 作品索引 / 下载区等自定义样式
+│   └── hiraito-theme.scss # 落谦版式移植
+├── i18n/zh.toml           # 中文文案覆盖（深色模式等）
+├── static/fonts/          # DM Sans / Lexend / JetBrains Mono / 文源圆体
 ├── assets/img/avatar.png  # 头像（由原图中心裁剪为 600×600）
 ├── static/favicon.png     # 站点图标
 ├── themes/hugo-theme-stack # 主题（已内置，不需要联网拉取）

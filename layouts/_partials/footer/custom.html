@@ -86,3 +86,25 @@
     });
 })();
 </script>
+<script>
+(function () {
+    var start = new Date("{{ .Site.Params.footer.startDate }}");
+    var dateEl = document.getElementById("timeDate");
+    var timeEl = document.getElementById("times");
+    if (!dateEl || !timeEl || isNaN(start.getTime())) return;
+
+    function tick() {
+        var diff = Math.max(0, Date.now() - start.getTime());
+        var sec = Math.floor(diff / 1000);
+        var days = Math.floor(sec / 86400);
+        var hours = Math.floor((sec % 86400) / 3600);
+        var mins = Math.floor((sec % 3600) / 60);
+        var secs = sec % 60;
+        dateEl.textContent = "本博客已运行 " + days + " 天";
+        timeEl.textContent = hours + " 小时 " + mins + " 分 " + secs + " 秒";
+    }
+
+    tick();
+    setInterval(tick, 1000);
+})();
+</script>
